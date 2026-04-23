@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #eef3f8;
+  --bg-panel: rgba(255, 255, 255, 0.94);
+  --bg-panel-strong: rgba(255, 255, 255, 0.99);
+  --bg-sidebar: linear-gradient(180deg, #0f5c4d 0%, #15314e 58%, #0d1c2d 100%);
+  --text-main: #122033;
+  --text-soft: #566d89;
+  --border-soft: rgba(59, 77, 102, 0.16);
+  --surface-muted: rgba(233, 240, 248, 0.9);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0d1525;
+  --bg-panel: rgba(19, 28, 45, 0.82);
+  --bg-panel-strong: rgba(19, 28, 45, 0.94);
+  --bg-sidebar: linear-gradient(180deg, rgba(9, 18, 33, 0.98), rgba(11, 25, 43, 0.98));
+  --text-main: #eef3fb;
+  --text-soft: #9cb0cc;
+  --border-soft: rgba(156, 176, 204, 0.14);
+  --surface-muted: rgba(39, 50, 71, 0.7);
+}
+
+@layer base {
+  * {
+    @apply border-transparent;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-[var(--bg)] font-sans text-[var(--text-main)] antialiased;
+    background-image:
+      radial-gradient(circle at top right, rgba(16, 181, 140, 0.18), transparent 28%),
+      radial-gradient(circle at bottom left, rgba(251, 151, 37, 0.14), transparent 24%);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    @apply outline-none;
+  }
+
+  ::selection {
+    @apply bg-brand-500/20 text-brand-900 dark:text-brand-100;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-[var(--border-soft)] bg-[var(--bg-panel)] shadow-soft backdrop-blur-xl;
+  }
+
+  .panel-strong {
+    @apply rounded-3xl border border-[var(--border-soft)] bg-[var(--bg-panel-strong)] shadow-soft backdrop-blur-xl;
+  }
+
+  .surface-muted {
+    @apply bg-[var(--surface-muted)];
+  }
+
+  .sidebar-surface {
+    background: var(--bg-sidebar);
+    box-shadow:
+      inset -1px 0 0 rgba(255, 255, 255, 0.08),
+      18px 0 44px -28px rgba(8, 15, 30, 0.72);
+  }
+
+  .input-base {
+    @apply h-11 w-full rounded-2xl border border-ink-200/70 bg-white/80 px-4 text-sm text-ink-800 placeholder:text-ink-400 transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100 dark:border-ink-700 dark:bg-ink-900/70 dark:text-ink-100 dark:placeholder:text-ink-500 dark:focus:border-brand-500 dark:focus:ring-brand-500/10;
+  }
+
+  .label-text {
+    @apply mb-2 block text-sm font-medium text-ink-700 dark:text-ink-200;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold tracking-tight text-ink-900 dark:text-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
